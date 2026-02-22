@@ -213,3 +213,15 @@ Ground-up chemistry lane intended to replace legacy chemistry/velocity stacks wh
 - **Physics path**: Uses custom gas movement for `rs_*` gases instead of relying on external velocity/gravity mods.
 - **Chemistry path**: Adds a stoichiometric reaction kernel (`RS_REACTIONS`) for controlled high-level chemistry behavior.
 - **Migration path**: Optionally maps common legacy pixels (`water`, `dirt`, `iron`, `plasma`, etc.) to `rs_*` equivalents on load.
+
+### `mods/first_principles_core.js`
+
+First-principles MVP lane with explicit conserved-state simulation:
+
+- **State model**: Each `fp_*` pixel carries a species vector (`h2`, `o2`, `n2`, `h2o`, `sil`, `fe`, `u`, `feo`, `e`), momentum, pressure, and effective density.
+- **Transport model**: Per-tick pairwise diffusion + thermal conduction between neighboring `fp_*` cells.
+- **Chemistry model**: Arrhenius-style kinetics (water formation/dissociation, iron oxidation) operating on conserved species amounts.
+- **Plasma model**: Temperature-driven ionization fraction with electron species (`e`) and plasma pressure contribution.
+- **Motion model**: Pressure-gradient acceleration + buoyancy + gravity-style term using internal momentum (no external velocity/gravity mods).
+- **Compatibility model**: Removes conflicting mods (`velocity*`, `gravity.js`, `pressure_mvp.js`, `chem*.js`, `realistic_chemistry_overhaul.js`) and reloads.
+- **Migration model**: Maps common legacy materials to `fp_*` elements and hides non-tool legacy elements.

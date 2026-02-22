@@ -5,7 +5,10 @@
     "use strict";
 
     var MOD_NAME = "mods/rob_favorites_bundle.js";
-    var OVERHAUL_MOD = "mods/realistic_chemistry_overhaul.js";
+    var OVERHAUL_MODS = [
+        "mods/realistic_chemistry_overhaul.js",
+        "mods/first_principles_core.js"
+    ];
     var FAVORITE_MODS = [
         "mods/chem.js",
         "mods/spring.js",
@@ -26,10 +29,13 @@
     function ensureFavoriteStack() {
         var changed = false;
 
-        var overhaulIndex = enabledMods.indexOf(OVERHAUL_MOD);
-        if (overhaulIndex !== -1) {
-            enabledMods.splice(overhaulIndex, 1);
-            changed = true;
+        for (var j = 0; j < OVERHAUL_MODS.length; j++) {
+            var overhaulMod = OVERHAUL_MODS[j];
+            var overhaulIndex = enabledMods.indexOf(overhaulMod);
+            if (overhaulIndex !== -1) {
+                enabledMods.splice(overhaulIndex, 1);
+                changed = true;
+            }
         }
 
         for (var i = 0; i < FAVORITE_MODS.length; i++) {
