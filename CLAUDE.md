@@ -175,8 +175,10 @@ When testing in browser:
 
 ## Git Remotes
 
-- `origin` - Upstream repo (R74nCom/sandboxels) - read-only
-- `fork` - Rob's fork (robbarry/sandboxels) - push here
+- `origin` - Upstream repo (R74nCom/sandboxels) - read-only. Never push there. The local push URL for `origin` is set to `DISABLED-upstream-is-read-only`, and `branch.main.pushRemote=fork`, so a bare `git push` goes to the fork. That's local git config, so redo it in a fresh clone.
+- `fork` - Rob's fork (robbarry/sandboxels) - push here. Pushing `main` redeploys the live Pages site within a minute or two.
+- To pull upstream: `git fetch origin && git merge origin/main` (merge, don't rebase, since `main` is already published on the fork). Upstream is nearly dormant: 4 commits between Feb. and June 2026.
+- The repo syncs through Syncthing, so `.git` can collect `index.sync-conflict-*` files and stale locks. If git says `stash failed` or the index is locked with no git process running, check for an empty, old `.git/index.lock` and remove it.
 - **GitHub Pages**: https://robbarry.github.io/sandboxels/
 - **Mods URL**: https://robbarry.github.io/sandboxels/mods/
 
